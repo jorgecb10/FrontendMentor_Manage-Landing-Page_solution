@@ -1,0 +1,156 @@
+@use 'base/mixins' as m;
+@use 'base/variables' as v;
+
+.footer {
+    background-color: v.$gray950;
+    padding-block: 4rem 6rem;
+
+    &__content {
+        @include m.desktop { 
+            @include m.grid(2, v.$separacion);
+            align-items: start;
+        }
+
+        @include m.desktop2 { 
+            grid: unset;
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: space-between;
+            gap: 10rem;
+            position: relative;
+        }
+    }
+
+    &__links {
+        display: flex;
+        justify-content: space-around;
+        margin-top: v.$separacion;
+
+        @include m.desktop { 
+            margin: 0;
+            justify-content: end;
+            gap: v.$separacion * 3;
+        }
+
+        div {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+    }
+
+    &__link {
+        color: v.$gray50;
+        width: fit-content;
+    }
+
+    &__social {
+        margin-top: v.$separacion;
+
+        @include m.desktop { 
+            margin: 0;
+        }
+
+        @include m.desktop2 { 
+            display: flex;
+            flex-direction: column-reverse;
+            align-items: center;
+            gap: v.$separacion;
+        }
+
+        &--links {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+
+            @include m.desktop { 
+                justify-content: space-between;
+            }
+
+            @include m.desktop2 { 
+                width: 100%;
+            }
+        }
+        
+        &--logo {
+            margin: 0 auto;
+            margin-top: v.$separacion;
+
+            @include m.desktop { 
+                margin: v.$separacion 0 0 0;
+            }
+
+            @include m.desktop2 { 
+                margin: 0;
+            }
+        }
+    }
+
+    &__icon {
+        width: 30px;
+        transition: filter .1s ease-out;
+
+        @include m.desktop2 { 
+            width: 20px;
+        }
+
+        &:hover {
+            filter: brightness(0) saturate(100%) invert(44%) sepia(59%) saturate(2183%) hue-rotate(340deg) brightness(100%) contrast(90%);
+        }
+    }
+
+    &__copyright {
+        text-align: center;
+        color: v.$gray50;
+        opacity: .5;
+        margin-top: 6rem;
+
+        @include m.desktop { 
+            margin: 0;
+            text-align: right;
+        }
+
+        @include m.desktop2 { 
+            position: absolute;
+            bottom: 0;
+        }
+    }
+}
+
+.attribution {
+    width: 90%;
+    margin: 6rem auto 0;
+    text-align: center;
+    color: v.$gray50;
+
+    a {
+        color: v.$orange400;
+        font-weight: 700;
+        position: relative;
+
+    }
+}
+
+.footer__link,
+.attribution a {
+    position: relative;
+    transition: color .2s ease-out;
+
+    &::before {
+        content: '';
+        position: absolute;
+        width: 0%;
+        height: 2px;
+        bottom: -3px;
+        background-color: v.$orange400;
+        transition: width .2s ease-out;
+    } 
+    
+    &:hover {
+        &::before {
+            width: 100%;
+        }
+
+        color: v.$orange400;
+    }
+}

@@ -1,0 +1,38 @@
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+h1, h2, h3, h4 {
+    margin: 0;
+    line-height: 1.2;
+}
+h1 {
+    font-size: 3.8rem;
+    @include m.desktop { 
+        font-size: 5rem;
+    }
+}
+h2 {
+    font-size: 3.2rem;
+    @include m.desktop { 
+        font-size: 3.5rem;
+    }
+}
+h3 {
+    font-size: 1.7rem;
+}
+p {
+    line-height: 1.5;
+}
+a {
+    text-decoration: none;
+}
+ul, ol {
+    list-style: none;
+}
+[class$="__heading"] {
+    color: v.$blue950;
+}
+[class$="__text"] {
+    color: v.$blue950;
+    opacity: .5;
+}

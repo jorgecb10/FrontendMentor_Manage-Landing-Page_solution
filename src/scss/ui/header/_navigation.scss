@@ -1,0 +1,97 @@
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+.navigation {
+    z-index: 10;
+
+    &__icon {
+        transition: transform .3s cubic-bezier(0.075, 0.82, 0.165, 1);
+    }
+
+    &.show &__icon {
+        transform: rotate(360deg);
+    }
+
+    @include m.tablet { 
+        &__icon {
+            display: none;
+        }
+    }
+
+    &__links {
+        background-color: white;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3rem;
+        border-radius: .5rem;
+        padding: 0;
+        margin: 0;
+        left: 0;
+        right: 0;
+        top: 5rem;
+        opacity: 0;
+        visibility: hidden;
+        position: absolute;
+        transform: translate(200%, -100%) scale(0);
+        transition: opacity .4s ease,
+                    transform 1.5s cubic-bezier(0.22, 1, 0.36, 1),
+                    visibility 0s linear .45s
+    }
+
+    &.show &__links {
+        padding: 4rem 0;
+        overflow: visible;
+        opacity: 1;
+        visibility: visible;
+        transform: translate(0, 0) scale(1);
+        transition: opacity .35s ease,
+                    transform .45s cubic-bezier(0.22, 1, 0.36, 1),
+                    visibility 0s;
+    }
+
+    @include m.tablet { 
+        &__links {
+            position: unset;
+            width: 100%;
+            height: auto;
+            visibility: visible;
+            opacity: 1;
+            transform: translate(0, 0);
+            transition: unset;
+            background-color: unset;
+            flex-direction: row;
+        }
+
+        &.show &__links {
+            padding: 0;
+        }
+    }
+
+    &__link {
+        color: v.$blue950;
+        font-weight: 500;
+        transition: opacity .2s ease-out;
+        position: relative;
+
+        &::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: .3rem;
+            background-color: v.$blue950;
+            opacity: .5;
+            bottom: 0;
+            transition: width .2s ease-out;
+        }
+
+        &:hover {
+            opacity: .5;
+
+            &::before {
+                width: 100%;
+            }
+        }
+    }
+}

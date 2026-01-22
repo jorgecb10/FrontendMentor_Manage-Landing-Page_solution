@@ -1,0 +1,34 @@
+@use 'base/mixins' as m;
+@use 'base/variables' as v;
+
+.header {
+    padding-block: 3rem;
+
+    &__content {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__logo {
+        z-index: 10;
+
+        @include m.tablet { 
+            align-self: end;
+        }
+    }
+
+    &__btn {
+        display: none;
+        @include m.btn(v.$orange400, v.$orange50) {
+            opacity: .5;
+        }
+    }
+
+    @include m.desktop { 
+        &__btn {
+            display: block;
+        }
+    }
+}
